@@ -30,6 +30,7 @@ py_library(
         "__init__.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
 )
 
 py_test(
@@ -39,6 +40,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":cloud_storage_client",
@@ -53,6 +55,7 @@ py_library(
         "ingest_const.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     visibility = visibility + ["//pathology:__subpackages__"],
 )
 
@@ -62,6 +65,7 @@ py_library(
         "ack_timeout_monitor.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":ingest_const",
         ":redis_client",
@@ -77,6 +81,7 @@ py_test(
         "ack_timeout_monitor_test.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ack_timeout_monitor",
@@ -94,6 +99,7 @@ py_library(
         "cloud_storage_client.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":hash_util",
         ":ingest_const",
@@ -108,6 +114,7 @@ py_library(
     srcs = [
         "abstract_polling_client.py",
     ],
+    type_checking = True,
     deps = [
         "//pathology/transformation_pipeline/ingestion_lib/pubsub_msgs:abstract_pubsub_msg",
     ],
@@ -119,6 +126,7 @@ py_library(
         "abstract_pubsub_message_handler.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":abstract_polling_client",
         "//pathology/transformation_pipeline/ingestion_lib/pubsub_msgs:abstract_pubsub_msg",
@@ -132,6 +140,7 @@ py_library(
         "polling_client.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":abstract_polling_client",
         ":abstract_pubsub_message_handler",
@@ -154,6 +163,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ack_timeout_monitor",
@@ -174,6 +184,7 @@ py_library(
         "redis_client.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":ingest_const",
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -188,6 +199,7 @@ py_library(
         "csv_util.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("pandas"),
     ],
@@ -199,6 +211,7 @@ py_library(
         "hash_util.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":ingest_const",
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -211,6 +224,7 @@ py_test(
         "hash_util_test.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":hash_util",
@@ -226,6 +240,7 @@ py_test(
         "//pathology/transformation_pipeline:testdata",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":csv_util",
@@ -241,6 +256,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":mock_redis_client",
@@ -256,6 +272,7 @@ py_library(
         "mock_redis_client.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":redis_client",
@@ -268,6 +285,7 @@ py_library(
     srcs = [
         "gen_test_util.py",
     ],
+    type_checking = True,
     deps = [
         ":ingest_const",
         "//pathology/shared_libs/pydicom_version_util",
@@ -284,6 +302,7 @@ py_library(
         "pubsub_util.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":ingest_const",
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -299,6 +318,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":pubsub_util",

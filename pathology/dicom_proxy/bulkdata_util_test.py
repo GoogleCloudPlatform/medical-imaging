@@ -159,8 +159,9 @@ class BulkdataUtilTest(parameterized.TestCase):
         f'https://dpas.cloudflyer.info/tile/{_DICOMSTORE_BASEURL}/'
         f'{_STUDY_INSTANCE_UID}/{_SERIES_INSTANCE_UID}/instances'
     )
+    self.assertIsNotNone(result)
     self.assertEqual(
-        result.groups(), ('https', f'{str(_DICOMSTORE_BASEURL)[3:]}')  # pyrefly: ignore[missing-attribute]
+        result.groups(), ('https', f'{str(_DICOMSTORE_BASEURL)[3:]}')
     )
 
   @flagsaver.flagsaver(bulk_data_proxy_url='https://www.test.com/')

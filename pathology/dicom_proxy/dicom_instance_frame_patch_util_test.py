@@ -241,10 +241,11 @@ class DicomInstanceFramePatchUtilTest(parameterized.TestCase):
     with open(path, 'rb') as infile:
       expected_img_bytes = infile.read()
     cache = shared_test_util.jpeg_encoded_pydicom_instance_cache()
-    frames = {
-        fn: image_util.decode_image_bytes(cache.get_frame(fn), cache.metadata)  # pyrefly: ignore[bad-argument-type]
-        for fn in range(cache.metadata.number_of_frames)
-    }
+    frames = {}
+    for fn in range(cache.metadata.number_of_frames):
+      frame = cache.get_frame(fn)
+      self.assertIsNotNone(frame)
+      frames[fn] = image_util.decode_image_bytes(frame, cache.metadata)
     metadata = cache.metadata
 
     downsample = min(
@@ -274,8 +275,9 @@ class DicomInstanceFramePatchUtilTest(parameterized.TestCase):
         img, enum_types.Compression.PNG, None, None
     )
     self.assertEqual(img.shape, (metadata.rows, metadata.columns, 3))
+    self.assertIsInstance(encoded_img, bytes)
     self.assertTrue(
-        shared_test_util.rgb_image_almost_equal(encoded_img, expected_img_bytes)  # pyrefly: ignore[bad-argument-type]
+        shared_test_util.rgb_image_almost_equal(encoded_img, expected_img_bytes)
     )
 
 

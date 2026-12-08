@@ -1128,8 +1128,9 @@ class StartLocalhostTest(parameterized.TestCase):
               ingest_flags.DICOM_GUID_PREFIX_FLG.value,
               '1.3.6.1.4.1.11129.5.7.999',
           )
+          self.assertIsNotNone(ingest_flags.INGEST_IGNORE_ROOT_DIR_FLG.value)
           self.assertEqual(
-              set(ingest_flags.INGEST_IGNORE_ROOT_DIR_FLG.value),  # pyrefly: ignore[bad-argument-type]
+              set(ingest_flags.INGEST_IGNORE_ROOT_DIR_FLG.value),
               {'foo', 'magic'},
           )
           self.assertEqual(

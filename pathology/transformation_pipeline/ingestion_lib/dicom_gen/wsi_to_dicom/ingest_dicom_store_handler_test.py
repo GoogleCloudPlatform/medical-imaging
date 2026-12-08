@@ -193,8 +193,9 @@ class IngestDicomStorePubSubHandlerTest(parameterized.TestCase):
     self.assertEqual(
         ingest._current_instance.viewer_debug_url, _VIEWER_DEBUG_URL
     )
+    self.assertIsNotNone(ingest._current_instance.dicom_store_client)
     self.assertEqual(
-        ingest._current_instance.dicom_store_client.dicomweb_path,  # pyrefly: ignore[missing-attribute]
+        ingest._current_instance.dicom_store_client.dicomweb_path,
         f'https://healthcare.googleapis.com/v1/{dcm_store}',
     )
     self.assertEqual(ingest._viewer_debug_url, _VIEWER_DEBUG_URL)
@@ -256,8 +257,9 @@ class IngestDicomStorePubSubHandlerTest(parameterized.TestCase):
     self.assertEqual(
         ingest._current_instance.viewer_debug_url, _VIEWER_DEBUG_URL
     )
+    self.assertIsNotNone(ingest._current_instance.dicom_store_client)
     self.assertEqual(
-        ingest._current_instance.dicom_store_client.dicomweb_path,  # pyrefly: ignore[missing-attribute]
+        ingest._current_instance.dicom_store_client.dicomweb_path,
         f'https://healthcare.googleapis.com/v1/{dicom_store_path}',
     )
     self.assertEqual(ingest._viewer_debug_url, _VIEWER_DEBUG_URL)

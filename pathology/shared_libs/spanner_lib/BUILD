@@ -31,6 +31,7 @@ py_library(
     name = "cloud_spanner_client",
     srcs = ["cloud_spanner_client.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         requirement("google-cloud-spanner"),

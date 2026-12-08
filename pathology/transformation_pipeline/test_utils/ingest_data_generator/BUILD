@@ -26,6 +26,7 @@ py_binary(
         "names.csv",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/logging_lib:cloud_logging_client",

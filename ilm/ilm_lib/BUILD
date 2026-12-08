@@ -24,6 +24,7 @@ package(
 py_library(
     name = "dicom_store_lib",
     srcs = ["dicom_store_lib.py"],
+    type_checking = True,
     deps = [
         ":pipeline_util",
         "//ilm:ilm_config",
@@ -39,6 +40,7 @@ py_library(
 py_test(
     name = "dicom_store_lib_test",
     srcs = ["dicom_store_lib_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_store_lib",
@@ -53,6 +55,7 @@ py_test(
 py_library(
     name = "logs_lib",
     srcs = ["logs_lib.py"],
+    type_checking = True,
     deps = [
         ":dicom_store_lib",
         ":pipeline_util",
@@ -65,6 +68,7 @@ py_library(
 py_library(
     name = "heuristics",
     srcs = ["heuristics.py"],
+    type_checking = True,
     deps = [
         "//ilm:ilm_config",
         "//ilm:ilm_types",
@@ -75,6 +79,7 @@ py_library(
 py_test(
     name = "heuristics_test",
     srcs = ["heuristics_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":heuristics",
@@ -87,6 +92,7 @@ py_test(
 py_test(
     name = "logs_lib_test",
     srcs = ["logs_lib_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_store_lib",
@@ -101,6 +107,7 @@ py_test(
 py_library(
     name = "pipeline_util",
     srcs = ["pipeline_util.py"],
+    type_checking = True,
     deps = [
         "//ilm:ilm_config",
         "//ilm:ilm_types",
@@ -114,6 +121,7 @@ py_test(
     data = [
         "//ilm:testdata_files",
     ],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":pipeline_util",

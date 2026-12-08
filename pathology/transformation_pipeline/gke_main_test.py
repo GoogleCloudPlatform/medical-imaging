@@ -134,8 +134,10 @@ class GkeMainTest(absltest.TestCase):
   def test_get_oof_trigger_config_enabled(self):
     dicom_store_web_path = 'http://healthcare.dicomstore.mock/'
     with flagsaver.flagsaver(oof_dicomweb_base_url=dicom_store_web_path):
+      config = gke_main._get_oof_trigger_config()
+      self.assertIsNotNone(config)
       self.assertEqual(
-          gke_main._get_oof_trigger_config().dicom_store_web_path,  # pyrefly: ignore[missing-attribute]
+          config.dicom_store_web_path,
           dicom_store_web_path,
       )
 

@@ -28,6 +28,7 @@ py_library(
         "cloud_logging_client.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         requirement("google-auth"),
@@ -43,6 +44,7 @@ py_library(
         "cloud_logging_client_instance.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         requirement("google-auth"),
@@ -57,6 +59,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         requirement("google-auth"),

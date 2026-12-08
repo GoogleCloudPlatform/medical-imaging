@@ -1,9 +1,9 @@
 # Do not modify requirements.txt directly. Run
 # generate_requirements.sh to build requirements.txt from this file.
 # LINT.IfChange
-absl-py==2.3.1
-google-cloud-logging==3.13.0
-googleapis-common-protos==1.72.0  # Error building protos with v1.67.0
-grpcio==1.76.0
-grpcio-tools==1.76.0
+absl-py==2.5.1
+google-cloud-logging==3.17.2
+googleapis-common-protos==1.76.0  # Error building protos with v1.67.0
+grpcio==1.86.0
+grpcio-tools==1.86.0
 # LINT.ThenChange(//depot/pathology.orchestrator/grpc/endpoints/requirements.txt)

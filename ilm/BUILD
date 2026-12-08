@@ -29,6 +29,7 @@ filegroup(
 py_binary(
     name = "batch_pipeline_main",
     srcs = ["batch_pipeline_main.py"],
+    type_checking = True,
     deps = [
         "//ilm/ilm_lib:dicom_store_lib",
         "//ilm/ilm_lib:heuristics",
@@ -41,12 +42,14 @@ py_binary(
 py_library(
     name = "ilm_config",
     srcs = ["ilm_config.py"],
+    type_checking = True,
     deps = [requirement("dataclasses_json")],
 )
 
 py_test(
     name = "ilm_config_test",
     srcs = ["ilm_config_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ilm_config",
@@ -56,6 +59,7 @@ py_test(
 py_library(
     name = "ilm_types",
     srcs = ["ilm_types.py"],
+    type_checking = True,
     deps = [
         ":ilm_config",
         requirement("dataclasses_json"),
@@ -65,6 +69,7 @@ py_library(
 py_test(
     name = "ilm_types_test",
     srcs = ["ilm_types_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ilm_config",

@@ -77,7 +77,13 @@ RUN set -e && \
     make && \
     find /zxing -type f -name "*.o" -exec rm -f {} \;  && \
     # Test build
-    ./zxing /wikipedia_pdf417.png  && \
+    ./zxing /wikipedia_pdf417.png && \
+    # Keep only the compiled zxing binary and remove source/git history
+    mv /zxing/cpp/build/zxing /tmp/zxing_bin && \
+    cd / && \
+    rm -rf /zxing && \
+    mkdir -p /zxing/cpp/build && \
+    mv /tmp/zxing_bin /zxing/cpp/build/zxing && \
     # Remove test barcode image
     rm /wikipedia_pdf417.png
 
@@ -86,10 +92,9 @@ RUN set -e && \
 # base_py_opencv_docker.
 RUN ldconfig && git clone https://github.com/GNOME/gdk-pixbuf.git && \
     cd gdk-pixbuf && \
-    # Pin to version 2.42.12 (last known version as of 5/14/2024)
-    # https://github.com/GNOME/gdk-pixbuf/commit/e4315fb8553776e13d39e3f2e0ea8792db61720c
-    git checkout e4315fb8553776e13d39e3f2e0ea8792db61720c && \
-    meson setup _build . -Dman=false && \
+    # Pin to version 2.44.8
+    git checkout 2.44.8 && \
+    meson setup _build . -Dman=false -Dglycin=disabled && \
     meson compile -C _build && \
     # Avoid "cannot open shared object file" errors, from
     # https://stackoverflow.com/questions/480764
@@ -106,7 +111,7 @@ RUN set -e && \
     cd wsi-to-dicom-converter && \
     # Sync to change submitted to head on 1/19/2025: Updates deprecated dcmtk function and updates linter
     git reset --hard 0076ded3f0b6bd6d6f34199394ebd92533883359 && \
-    cp /usr/lib/x86_64-linux-gnu/glib-2.0/include/glibconfig.h /usr/include/glib-2.0/glibconfig.h && \
+    cp "/usr/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/glib-2.0/include/glibconfig.h" /usr/include/glib-2.0/glibconfig.h && \
     mkdir build && \
     cd build && \
     # Remove un-needed files.
@@ -176,7 +181,12 @@ RUN python3 -m pip install -r setuptools_requirements.txt --require-hashes && \
     apt-get purge -y \
       libldap-common \
       libglib2.0-dev \
+      libgtest-dev \
       libjpeg-dev \
+      libxml2-dev \
+      libsqlite3-dev \
+      liblzma-dev \
+      meson \
       git \
       wget \
       make \
@@ -184,7 +194,8 @@ RUN python3 -m pip install -r setuptools_requirements.txt --require-hashes && \
       build-essential \
       gcc && \
     apt-get autoremove -y && \
-    rm /requirements.txt \
+    rm -rf /var/lib/apt/lists/* \
+       /requirements.txt \
        /setuptools_requirements.txt \
        /usr/bin/apt \
        /usr/bin/apt-get

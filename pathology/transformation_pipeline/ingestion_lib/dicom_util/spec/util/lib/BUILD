@@ -25,6 +25,7 @@ py_library(
     name = "dicom_iod_uid_xml_parser",
     srcs = ["dicom_iod_uid_xml_parser.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/transformation_pipeline/ingestion_lib/dicom_util/spec/util/lib/util:dicom_abstract_xml_parser",
@@ -36,6 +37,7 @@ py_library(
     name = "dicom_iod_xml_parser",
     srcs = ["dicom_iod_xml_parser.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/transformation_pipeline/ingestion_lib/dicom_util/spec/util/lib/util:dicom_abstract_xml_parser",
@@ -48,6 +50,7 @@ py_library(
     name = "dicom_tag_xml_parser",
     srcs = ["dicom_tag_xml_parser.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/transformation_pipeline/ingestion_lib/dicom_util/spec/util/lib/util:dicom_abstract_xml_parser",

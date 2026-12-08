@@ -27,12 +27,14 @@ py_library(
     srcs = ["dicom_standard_util.py"],
     data = ["//pathology/transformation_pipeline/ingestion_lib/dicom_util/spec:all_files"],
     srcs_version = "PY3",
+    type_checking = True,
 )
 
 py_library(
     name = "dicom_iod_util",
     srcs = ["dicom_iod_util.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [":dicom_standard_util"],
 )
 
@@ -40,6 +42,7 @@ py_library(
     name = "dicom_standard",
     srcs = ["dicom_standard.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_iod_util",
         ":dicom_standard_util",
@@ -50,6 +53,7 @@ py_library(
     name = "dicomtag",
     srcs = ["dicomtag.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_standard",
     ],
@@ -60,6 +64,7 @@ py_test(
     srcs = ["dicomtag_test.py"],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicomtag",
@@ -70,6 +75,7 @@ py_test(
     name = "dicom_standard_util_test",
     srcs = ["dicom_standard_util_test.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_standard_util",
@@ -80,6 +86,7 @@ py_library(
     name = "pydicom_util",
     srcs = ["pydicom_util.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_iod_util",
         ":dicom_standard",
@@ -92,6 +99,7 @@ py_library(
 py_test(
     name = "pydicom_util_test",
     srcs = ["pydicom_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_iod_util",
@@ -106,6 +114,7 @@ py_library(
     name = "dicom_test_util",
     srcs = ["dicom_test_util.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_standard",
         "//pathology/shared_libs/pydicom_version_util",
@@ -118,6 +127,7 @@ py_library(
 py_test(
     name = "dicom_test_util_test",
     srcs = ["dicom_test_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_test_util",
@@ -128,6 +138,7 @@ py_test(
 py_test(
     name = "dicom_iod_util_test",
     srcs = ["dicom_iod_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_iod_util",

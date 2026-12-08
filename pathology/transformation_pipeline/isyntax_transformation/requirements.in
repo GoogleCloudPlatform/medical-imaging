@@ -3,9 +3,9 @@
 libtiff==0.4.2
 absl-py==2.3.1
 google-cloud-pubsub==2.34.0
-google-cloud-storage==3.8.0
+google-cloud-storage==3.9.0
 google-cloud-core==2.5.0
 google-cloud-secret-manager==2.26.0
-psutil==7.2.1
-google-cloud-logging==3.13.0
+psutil==7.2.2
+google-cloud-logging==3.14.0
 # LINT.ThenChange(//depot/pathology.transformation_pipeline/isyntax_transformation/requirements.txt)

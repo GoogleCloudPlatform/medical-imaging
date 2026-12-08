@@ -473,7 +473,8 @@ class IngestGcsPubSubHandlerTest(parameterized.TestCase):
             pubsub_topic=pubsub_topic_name
         )
     )
-    dicomweb_path = ingest_handler.dcm_store_client.dicomweb_path  # pyrefly: ignore[missing-attribute]
+    self.assertIsNotNone(ingest_handler.dcm_store_client)
+    dicomweb_path = ingest_handler.dcm_store_client.dicomweb_path
     ingest = [
         dicom_test_util.create_mock_dpas_generated_dicom_fref(
             {ingest_const.DICOMTagKeywords.SERIES_INSTANCE_UID: '1'}
@@ -600,8 +601,9 @@ class IngestGcsPubSubHandlerTest(parameterized.TestCase):
     if not oof_pubsub_topic:
       self.assertIsNone(result.ingest_complete_oof_trigger_msg)
     else:
+      self.assertIsNotNone(result.ingest_complete_oof_trigger_msg)
       self.assert_oof_trigger(
-          result.ingest_complete_oof_trigger_msg,  # pyrefly: ignore[bad-argument-type]
+          result.ingest_complete_oof_trigger_msg,
           mock_dicom_store_url,
           result.main_store_results,
           True,
@@ -641,8 +643,9 @@ class IngestGcsPubSubHandlerTest(parameterized.TestCase):
 
     self.assert_ingested([], expected_ingested, result.main_store_results)  # pyrefly: ignore[bad-argument-type]
     self.assertIsNone(result.oof_ingest_results)
+    self.assertIsNotNone(result.ingest_complete_oof_trigger_msg)
     self.assert_oof_trigger(
-        result.ingest_complete_oof_trigger_msg,  # pyrefly: ignore[bad-argument-type]
+        result.ingest_complete_oof_trigger_msg,
         mock_dicom_store_url,
         result.main_store_results,
         True,
@@ -675,8 +678,9 @@ class IngestGcsPubSubHandlerTest(parameterized.TestCase):
 
     self.assert_ingested([], expected_ingested, result.main_store_results)  # pyrefly: ignore[bad-argument-type]
     self.assertIsNone(result.oof_ingest_results)
+    self.assertIsNotNone(result.ingest_complete_oof_trigger_msg)
     self.assert_oof_trigger(
-        result.ingest_complete_oof_trigger_msg,  # pyrefly: ignore[bad-argument-type]
+        result.ingest_complete_oof_trigger_msg,
         mock_dicom_store_url,
         result.main_store_results,
         True,
@@ -727,19 +731,21 @@ class IngestGcsPubSubHandlerTest(parameterized.TestCase):
           dicom_store_client.DiscoverExistingSeriesOptions.USE_HASH,
           None,
       )
+    self.assertIsNotNone(result.oof_ingest_results)
+    self.assertIsNotNone(result.ingest_complete_oof_trigger_msg)
     self.assert_ingested(expected_main_ingested, [], result.main_store_results)  # pyrefly: ignore[bad-argument-type]
     self.assert_ingested(expected_oof_ingested, [], result.oof_ingest_results)  # pyrefly: ignore[bad-argument-type]
     self.assert_oof_trigger(
-        result.ingest_complete_oof_trigger_msg,  # pyrefly: ignore[bad-argument-type]
+        result.ingest_complete_oof_trigger_msg,
         mock_oof_dicom_store_url,
-        result.oof_ingest_results,  # pyrefly: ignore[bad-argument-type]
+        result.oof_ingest_results,
         False,
     )
     mock_dicom_stores[mock_main_dicom_store_url].assert_uid_in_store(
         self, result.main_store_results.slide_instances_in_dicom_store  # pyrefly: ignore[bad-argument-type]
     )
     mock_dicom_stores[mock_oof_dicom_store_url].assert_uid_in_store(
-        self, result.oof_ingest_results.slide_instances_in_dicom_store  # pyrefly: ignore[missing-attribute]
+        self, result.oof_ingest_results.slide_instances_in_dicom_store  # pyrefly: ignore[bad-argument-type]
     )
 
   @parameterized.named_parameters([

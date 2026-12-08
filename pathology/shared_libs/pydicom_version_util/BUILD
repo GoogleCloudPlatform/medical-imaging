@@ -28,6 +28,7 @@ py_library(
         "pydicom_version_util.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":pydicom_v2_version_util",  # buildcleaner: keep
         ":pydicom_v3_version_util",  # buildcleaner: keep
@@ -41,6 +42,7 @@ py_library(
         "pydicom_v2_version_util.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     visibility = ["//visibility:private"],
     deps = [
         requirement("pydicom"),
@@ -53,6 +55,7 @@ py_library(
         "pydicom_v3_version_util.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     visibility = ["//visibility:private"],
     deps = [
         requirement("pydicom"),
@@ -71,6 +74,7 @@ py_test(
     ],
     data = [":testdata"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":pydicom_version_util",

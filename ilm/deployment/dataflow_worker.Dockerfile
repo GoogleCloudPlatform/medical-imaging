@@ -15,15 +15,10 @@
 # ==============================================================================
 # ILM Dataflow Worker Base Image
 #
-# We need to pass Beam SDK as a local file to workers due to private VPC
-# requirements, so we copy from a SDK image (see go/beam-sdk-containers).
-FROM gcr.io/cloud-dataflow/v1beta3/beam_python3.13_sdk:2.72.0 AS beam_sdk
-
 # See go/beam-sdk-containers#python-sdk-images for more info about base images.
-FROM gcr.io/cloud-dataflow/v1beta3/beam_python3.13_sdk:2.72.0
+FROM gcr.io/cloud-dataflow/v1beta3/beam_python3.14_sdk:2.78.0
 
 ARG WORKDIR=/dataflow/template
-COPY ilm/deployment/requirements.txt /requirements.txt
 
 RUN apt-get update && \
     apt-get upgrade -y && \
@@ -33,10 +28,9 @@ WORKDIR ${WORKDIR}
 COPY ilm/deployment/requirements.txt .
 
 ## Note: the worker needs pip during runtime so we cannot uninstall it.
-RUN python3 -m pip install -r /requirements.txt --require-hashes && \
-    rm requirements.txt
-
-COPY --from=beam_sdk /opt/apache/beam/tars/apache-beam.tar.gz apache-beam.tar.gz
+RUN python3 -m pip install -r requirements.txt --require-hashes && \
+    rm requirements.txt && \
+    cp /opt/apache/beam/tars/apache-beam.tar.gz apache-beam.tar.gz
 
 COPY ./pathology/__init__.py /pathology/
 COPY ./pathology/shared_libs/__init__.py /pathology/shared_libs/
@@ -52,7 +46,7 @@ RUN rm -rf \
     /usr/local/gcloud/google-cloud-sdk/bin/gcloud-crc32c \
     # Remove unused go file built with go1.18 which triggers vulnerabilities.
     /opt/google/dataflow/boot \
-    /usr/local/gcloud/google-cloud-sdk/platform/bundledpythonunix/lib/python3.11/site-packages/cryptography*
+    /usr/local/gcloud/google-cloud-sdk/platform/bundledpythonunix/lib/python3.*/site-packages/cryptography*
 
 # Remove packages with potential vulnerabilities
 RUN apt-get purge -y \

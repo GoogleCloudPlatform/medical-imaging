@@ -327,8 +327,9 @@ class FrameRetrievalUtilTest(parameterized.TestCase):
           ),
           'rb',
       ) as infile:
+        self.assertIsInstance(img, bytes)
         self.assertTrue(
-            shared_test_util.rgb_image_almost_equal(img, infile.read())  # pyrefly: ignore[bad-argument-type]
+            shared_test_util.rgb_image_almost_equal(img, infile.read())
         )
 
   @mock.patch.object(redis.Redis, 'set', autospec=True)

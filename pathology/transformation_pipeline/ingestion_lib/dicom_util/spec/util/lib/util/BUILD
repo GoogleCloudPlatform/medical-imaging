@@ -25,6 +25,7 @@ py_library(
     name = "dicom_abstract_xml_parser",
     srcs = ["dicom_abstract_xml_parser.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_iod_generator_exception",
@@ -35,12 +36,14 @@ py_library(
     name = "dicom_iod_generator_exception",
     srcs = ["dicom_iod_generator_exception.py"],
     srcs_version = "PY3",
+    type_checking = True,
 )
 
 py_library(
     name = "dicom_xml_core_parser",
     srcs = ["dicom_xml_core_parser.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_iod_generator_exception",

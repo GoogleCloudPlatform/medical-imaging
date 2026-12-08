@@ -471,7 +471,8 @@ class ValidateIngestedDicomTest(parameterized.TestCase):
     self.assertEqual(original_ref.study_instance_uid, result.study_uid)
     self.assertEqual(original_ref.series_instance_uid, result.series_uid)
     self.assertEqual(original_ref.barcode_value, result.barcode_value)
-    self.assertTrue(original_ref.equals(result.original_image))  # pyrefly: ignore[bad-argument-type]
+    self.assertIsNotNone(result.original_image)
+    self.assertTrue(original_ref.equals(result.original_image))
     self.assertLen(result.wsi_image_filerefs, len(dcm_list))
     returned_wsi_filerefs = set(result.wsi_image_filerefs)
     for path in dcm_list:

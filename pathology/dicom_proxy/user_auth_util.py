@@ -101,9 +101,7 @@ def _get_email_from_bearer_token(bearer_token: str) -> str:
     cloud_logging_client.error(
         'Unable to retrieve user email.',
         exc,
-        {'response_received': response.text, 'token': bearer_token}
-        if response is not None
-        else {'token': bearer_token},
+        {'response_received': response.text} if response is not None else {},
     )
     raise UserEmailRetrievalError('Unable to retrieve user email.') from exc
 

@@ -25,6 +25,7 @@ py_library(
     name = "test_const",
     testonly = True,
     srcs = ["test_const.py"],
+    type_checking = True,
     deps = [
         "//ilm:ilm_config",
         "//ilm:ilm_types",

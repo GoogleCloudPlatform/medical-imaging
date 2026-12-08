@@ -34,6 +34,7 @@ py_library(
         "flag_utils.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
 )
 
 py_library(
@@ -42,6 +43,7 @@ py_library(
         "secret_flag_utils.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":flag_utils",
         requirement("cachetools"),
@@ -57,6 +59,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":flag_utils",
@@ -70,6 +73,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":secret_flag_utils",

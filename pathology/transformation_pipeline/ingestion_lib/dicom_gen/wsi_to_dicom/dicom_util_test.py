@@ -537,8 +537,10 @@ class DicomUtilTest(parameterized.TestCase):
     self.assertLen(tags, 3)
     self.assertIsNone(tags['BarcodeValue'])
     self.assertEqual(_get_value(tags['NumberOfOpticalPaths']), 5)
-    self.assertEqual(tags['OpticalPathSequence'][0].PatientName, 'Test')  # pyrefly: ignore[unsupported-operation]
-    self.assertEqual(tags['OpticalPathSequence'][1].PatientName, 'Test')  # pyrefly: ignore[unsupported-operation]
+    optical_path_seq = tags['OpticalPathSequence']
+    self.assertIsNotNone(optical_path_seq)
+    self.assertEqual(optical_path_seq[0].PatientName, 'Test')
+    self.assertEqual(optical_path_seq[1].PatientName, 'Test')
 
   def test_get_pydicom_tags_from_dataset(self):
     temp_dir = self.create_tempdir()
@@ -562,8 +564,10 @@ class DicomUtilTest(parameterized.TestCase):
     self.assertLen(tags, 3)
     self.assertIsNone(tags['BarcodeValue'])
     self.assertEqual(_get_value(tags['NumberOfOpticalPaths']), 5)
-    self.assertEqual(tags['OpticalPathSequence'][0].PatientName, 'Test')  # pyrefly: ignore[unsupported-operation]
-    self.assertEqual(tags['OpticalPathSequence'][1].PatientName, 'Test')  # pyrefly: ignore[unsupported-operation]
+    optical_path_seq = tags['OpticalPathSequence']
+    self.assertIsNotNone(optical_path_seq)
+    self.assertEqual(optical_path_seq[0].PatientName, 'Test')
+    self.assertEqual(optical_path_seq[1].PatientName, 'Test')
 
   @parameterized.named_parameters(
       dict(

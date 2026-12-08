@@ -202,6 +202,42 @@ class UserAuthUtilTest(parameterized.TestCase):
     with self.assertRaises(user_auth_util.UserEmailRetrievalError):
       _ = user_auth.email
 
+  def test_get_email_from_bearer_token_bad_response_does_not_log_token(self):
+    user_auth_util._init_fork_module_state()
+    bearer_token = 'Bearer secret_user_oauth_token_1'
+    with requests_mock.Mocker() as mock_request:
+      mock_request.get(
+          user_auth_util._USER_INFO_REQUEST_URL,
+          status_code=http.client.UNAUTHORIZED,
+          text='upstream auth failure',
+      )
+      with self.assertLogs(level='ERROR') as log_ctx:
+        with self.assertRaises(user_auth_util.UserEmailRetrievalError):
+          user_auth_util._get_email_from_bearer_token(bearer_token)
+
+    log_output = '\n'.join(log_ctx.output)
+    self.assertIn('Unable to retrieve user email.', log_output)
+    self.assertIn('upstream auth failure', log_output)
+    self.assertNotIn('secret_user_oauth_token_1', log_output)
+    self.assertNotIn('token:', log_output)
+
+  def test_get_email_from_bearer_token_no_response_does_not_log_token(self):
+    user_auth_util._init_fork_module_state()
+    bearer_token = 'Bearer secret_user_oauth_token_2'
+    with requests_mock.Mocker() as mock_request:
+      mock_request.get(
+          user_auth_util._USER_INFO_REQUEST_URL,
+          exc=KeyError('simulated transport failure'),
+      )
+      with self.assertLogs(level='ERROR') as log_ctx:
+        with self.assertRaises(user_auth_util.UserEmailRetrievalError):
+          user_auth_util._get_email_from_bearer_token(bearer_token)
+
+    log_output = '\n'.join(log_ctx.output)
+    self.assertIn('Unable to retrieve user email.', log_output)
+    self.assertNotIn('secret_user_oauth_token_2', log_output)
+    self.assertNotIn('token:', log_output)
+
 
 if __name__ == '__main__':
   absltest.main()

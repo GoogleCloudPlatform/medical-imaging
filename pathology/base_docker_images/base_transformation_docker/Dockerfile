@@ -43,8 +43,8 @@ RUN apt-get update && \
 
 WORKDIR /
 
-#Install  v TS 20260107.1
-ARG ABSEIL_VERSION="20260107.1"
+#Install  v TS 20260817.0
+ARG ABSEIL_VERSION="20260817.0"
 RUN wget -O abseil.zip "https://github.com/abseil/abseil-cpp/archive/refs/tags/${ABSEIL_VERSION}.zip" && \
     unzip abseil.zip && \
     rm abseil.zip && \
@@ -55,8 +55,8 @@ RUN wget -O abseil.zip "https://github.com/abseil/abseil-cpp/archive/refs/tags/$
     cmake  --build . --target install &&  \
     rm -rf "/abseil-cpp-${ABSEIL_VERSION}"
 
-#Install DCMTK 3.7.0
-ARG DCMTK_VERSION="3.7.0"
+#Install DCMTK 3.7.1
+ARG DCMTK_VERSION="3.7.1"
 RUN wget -O "dcmtk-${DCMTK_VERSION}.zip" "https://github.com/DCMTK/dcmtk/archive/refs/tags/DCMTK-${DCMTK_VERSION}.zip" > /dev/null && \
     unzip "dcmtk-${DCMTK_VERSION}.zip" > /dev/null  && \
     rm "dcmtk-${DCMTK_VERSION}.zip" && \
@@ -69,24 +69,25 @@ RUN wget -O "dcmtk-${DCMTK_VERSION}.zip" "https://github.com/DCMTK/dcmtk/archive
 ENV DCMDICTPATH="/usr/local/share/dcmtk-${DCMTK_VERSION}/dicom.dic"
 ENV PATH=/usr/local/bin:$PATH
 
-#Install Boost 1.90.0
-ARG BOOST_VERSION="1.90.0"
-ARG BOOST_UNDERSCORE="1_90_0"
+#Install Boost 1.92.0
+ARG BOOST_VERSION="1.92.0"
+ARG BOOST_UNDERSCORE="1_92_0"
 RUN wget -O "boost_${BOOST_UNDERSCORE}.tar.gz" "https://archives.boost.io/release/${BOOST_VERSION}/source/boost_${BOOST_UNDERSCORE}.tar.gz" > /dev/null && \
     tar xvzf "boost_${BOOST_UNDERSCORE}.tar.gz"  > /dev/null && \
     rm "boost_${BOOST_UNDERSCORE}.tar.gz" && \
     cd "boost_${BOOST_UNDERSCORE}" && \
     ./bootstrap.sh --prefix=/usr/ \
     # From https://github.com/GoogleCloudPlatform/wsi-to-dicom-converter/blob/master/CMake/Boost.cmake
-      --with-libraries=system,atomic,thread,chrono,program_options,log,filesystem && \
+    # Boost.System is header-only and its stub library was removed in Boost 1.89.
+      --with-libraries=atomic,thread,chrono,program_options,log,filesystem && \
     ./b2 && \
     ./b2 install && \
     rm -rf "/boost_${BOOST_UNDERSCORE}"
 
-#Install Openslide 4.0.0
+#Install Openslide 4.0.1
 # OpenSlide does not use the libjpeg-turbo installed in the package, so we
 # install libjpeg-dev here.
-ARG OPENSLIDE_VERSION="4.0.0"
+ARG OPENSLIDE_VERSION="4.0.1"
 COPY /requirements.txt /requirements.txt
 RUN apt-get install -y libjpeg-dev ninja-build && \
    wget -O "openslide-${OPENSLIDE_VERSION}.tar.gz" "https://github.com/openslide/openslide/archive/refs/tags/v${OPENSLIDE_VERSION}.tar.gz" > /dev/null && \
@@ -104,8 +105,8 @@ RUN apt-get install -y libjpeg-dev ninja-build && \
 # Enable WSI2DCM and Python to find Openslide library
 ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/usr/local/lib/x86_64-linux-gnu:/usr/local/lib/aarch64-linux-gnu
 
-#Install JsonCPP 1.9.7
-ARG JSONCPP_VERSION="1.9.7"
+#Install JsonCPP 1.9.8
+ARG JSONCPP_VERSION="1.9.8"
 RUN wget -O "${JSONCPP_VERSION}.zip" "https://github.com/open-source-parsers/jsoncpp/archive/refs/tags/${JSONCPP_VERSION}.zip" > /dev/null && \
     unzip "${JSONCPP_VERSION}.zip"  > /dev/null && \
     rm "${JSONCPP_VERSION}.zip" && \

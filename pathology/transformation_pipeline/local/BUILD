@@ -28,12 +28,14 @@ py_binary(
     name = "start_local",
     srcs = ["start_local.py"],
     srcs_version = "PY3",
+    type_checking = True,
 )
 
 py_library(
     name = "start_local_lib",
     srcs = ["start_local.py"],
     srcs_version = "PY3",
+    type_checking = True,
 )
 
 py_test(
@@ -42,6 +44,7 @@ py_test(
     data = ["//pathology/transformation_pipeline:testdata"],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":start_local_lib",

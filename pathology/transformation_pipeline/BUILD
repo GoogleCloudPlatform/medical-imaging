@@ -37,6 +37,7 @@ py_binary(
     name = "gke_main",
     srcs = ["gke_main.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ingest_flags",
@@ -58,6 +59,7 @@ py_library(
     name = "gke_main_lib",
     srcs = ["gke_main.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ingest_flags",
@@ -89,6 +91,7 @@ py_binary(
         "local_main.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":gke_main_lib",
@@ -107,6 +110,7 @@ py_library(
         "local_main.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":gke_main_lib",
@@ -130,6 +134,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":gke_main_lib",
@@ -148,6 +153,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":gke_main_lib",
@@ -160,6 +166,7 @@ py_test(
 py_library(
     name = "ingest_flags",
     srcs = ["ingest_flags.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/flags:secret_flag_utils",
@@ -172,6 +179,7 @@ py_test(
     srcs = ["ingest_flags_test.py"],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ingest_flags",

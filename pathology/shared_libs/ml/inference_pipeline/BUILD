@@ -27,6 +27,7 @@ package(
 py_library(
     name = "inference_pubsub_message",
     srcs = ["inference_pubsub_message.py"],
+    type_checking = True,
     visibility = default_visibility + [
         "//pathology/transformation_pipeline/ingestion_lib/pubsub_msgs:__subpackages__",
     ],

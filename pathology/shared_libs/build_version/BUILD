@@ -29,6 +29,7 @@ py_library(
     ],
     data = ["build_version.txt"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
     ],
@@ -39,6 +40,7 @@ py_test(
     srcs = [
         "build_version_test.py",
     ],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":build_version",

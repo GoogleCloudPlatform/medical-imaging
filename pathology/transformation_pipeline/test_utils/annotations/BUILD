@@ -21,6 +21,7 @@ package(default_applicable_licenses = ["//pathology:license"])
 py_binary(
     name = "convert_annotation_to_dicom",
     srcs = ["convert_annotation_to_dicom.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/transformation_pipeline/ingestion_lib:ingest_const",

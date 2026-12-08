@@ -27,6 +27,7 @@ py_library(
         "abstract_pubsub_msg.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("google-api-core"),
         requirement("google-cloud-pubsub"),
@@ -39,6 +40,7 @@ py_library(
         "cloud_storage_pubsub_msg.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":abstract_pubsub_msg",
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -52,6 +54,7 @@ py_library(
         "gcs_file_msg.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":abstract_pubsub_msg",
         "//pathology/transformation_pipeline/ingestion_lib:cloud_storage_client",
@@ -68,6 +71,7 @@ py_library(
         "dicom_store_pubsub_msg.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":abstract_pubsub_msg",
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -82,6 +86,7 @@ py_test(
         "dicom_store_pubsub_msg_test.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_store_pubsub_msg",
@@ -92,6 +97,7 @@ py_test(
 py_library(
     name = "inference_pubsub_msg",
     srcs = ["inference_pubsub_msg.py"],
+    type_checking = True,
     deps = [
         ":abstract_pubsub_msg",
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -105,6 +111,7 @@ py_library(
 py_test(
     name = "inference_pubsub_msg_test",
     srcs = ["inference_pubsub_msg_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":inference_pubsub_msg",
@@ -121,6 +128,7 @@ py_library(
         "ingestion_complete_pubsub.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     visibility = ["//pathology/transformation_pipeline:__subpackages__"],
     deps = [
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -142,6 +150,7 @@ py_test(
         "//pathology/transformation_pipeline:testdata",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ingestion_complete_pubsub",

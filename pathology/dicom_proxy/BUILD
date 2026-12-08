@@ -71,6 +71,7 @@ filegroup(
 py_library(
     name = "annotations_util",
     srcs = ["annotations_util.py"],
+    type_checking = True,
     deps = [
         ":dicom_proxy_flags",
         ":dicom_store_util",
@@ -91,6 +92,7 @@ py_library(
 py_library(
     name = "metadata_augmentation",
     srcs = ["metadata_augmentation.py"],
+    type_checking = True,
     deps = [
         ":bulkdata_util",
         ":dicom_proxy_flags",
@@ -109,6 +111,7 @@ py_library(
 py_library(
     name = "base_dicom_request_error",
     srcs = ["base_dicom_request_error.py"],
+    type_checking = True,
     deps = [
         requirement("Flask"),
         requirement("requests"),
@@ -118,6 +121,7 @@ py_library(
 py_library(
     name = "proxy_const",
     srcs = ["proxy_const.py"],
+    type_checking = True,
     deps = [
         ":enum_types",
         "//pathology/shared_libs/iap_auth_lib:auth",
@@ -127,6 +131,7 @@ py_library(
 py_library(
     name = "dicom_instance_request",
     srcs = ["dicom_instance_request.py"],
+    type_checking = True,
     deps = [
         ":dicom_url_util",
         ":enum_types",
@@ -141,6 +146,7 @@ py_library(
 py_library(
     name = "icc_color_transform",
     srcs = ["icc_color_transform.py"],
+    type_checking = True,
     deps = [
         ":enum_types",
         requirement("pillow"),
@@ -150,6 +156,7 @@ py_library(
 py_library(
     name = "color_conversion_util",
     srcs = ["color_conversion_util.py"],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":dicom_proxy_flags",
@@ -176,6 +183,7 @@ py_library(
 py_library(
     name = "icc_profile_metadata_cache",
     srcs = ["icc_profile_metadata_cache.py"],
+    type_checking = True,
     deps = [
         ":dicom_proxy_flags",
         ":dicom_url_util",
@@ -189,6 +197,7 @@ py_library(
     srcs = [
         "dicom_image_coordinate_util.py",
     ],
+    type_checking = True,
     deps = [
         ":metadata_util",
     ],
@@ -197,6 +206,7 @@ py_library(
 py_library(
     name = "dicom_instance_frame_patch_util",
     srcs = ["dicom_instance_frame_patch_util.py"],
+    type_checking = True,
     deps = [
         ":dicom_image_coordinate_util",
         ":enum_types",
@@ -209,6 +219,7 @@ py_library(
 py_library(
     name = "dicom_store_util",
     srcs = ["dicom_store_util.py"],
+    type_checking = True,
     deps = [
         ":base_dicom_request_error",
         ":dicom_proxy_flags",
@@ -229,6 +240,7 @@ py_library(
     srcs = [
         "dicom_tag_util.py",
     ],
+    type_checking = True,
     deps = [
     ],
 )
@@ -238,6 +250,7 @@ py_library(
     srcs = [
         "dicom_url_util.py",
     ],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":dicom_proxy_flags",
@@ -251,6 +264,7 @@ py_library(
 py_library(
     name = "downsample_util",
     srcs = ["downsample_util.py"],
+    type_checking = True,
     deps = [
         ":color_conversion_util",
         ":dicom_image_coordinate_util",
@@ -273,11 +287,13 @@ py_library(
 py_library(
     name = "enum_types",
     srcs = ["enum_types.py"],
+    type_checking = True,
 )
 
 py_library(
     name = "execution_timer",
     srcs = ["execution_timer.py"],
+    type_checking = True,
     deps = [
         ":dicom_proxy_flags",
         ":flask_util",
@@ -288,6 +304,7 @@ py_library(
 py_library(
     name = "flask_util",
     srcs = ["flask_util.py"],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":enum_types",
@@ -301,6 +318,7 @@ py_library(
 py_library(
     name = "frame_caching_util",
     srcs = ["frame_caching_util.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_instance_request",
@@ -322,6 +340,7 @@ py_library(
 py_library(
     name = "frame_retrieval_util",
     srcs = ["frame_retrieval_util.py"],
+    type_checking = True,
     deps = [
         ":base_dicom_request_error",
         ":dicom_proxy_flags",
@@ -341,6 +360,7 @@ py_library(
 py_library(
     name = "image_util",
     srcs = ["image_util.py"],
+    type_checking = True,
     deps = [
         ":dicom_proxy_flags",
         ":enum_types",
@@ -359,6 +379,7 @@ py_library(
     srcs = [
         "logging_util.py",
     ],
+    type_checking = True,
     deps = [
         ":dicom_proxy_flags",
         ":flask_util",
@@ -374,6 +395,7 @@ py_library(
     srcs = [
         "metadata_util.py",
     ],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":dicom_proxy_flags",
@@ -393,6 +415,7 @@ py_library(
 py_library(
     name = "parameters_exceptions_and_return_types",
     srcs = ["parameters_exceptions_and_return_types.py"],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":color_conversion_util",
@@ -414,6 +437,7 @@ py_library(
     srcs = [
         "pydicom_single_instance_read_cache.py",
     ],
+    type_checking = True,
     deps = [
         ":metadata_util",
         requirement("pydicom"),
@@ -423,6 +447,7 @@ py_library(
 py_library(
     name = "redis_cache",
     srcs = ["redis_cache.py"],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":dicom_proxy_flags",
@@ -436,6 +461,7 @@ py_library(
 py_library(
     name = "render_frame_params",
     srcs = ["render_frame_params.py"],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":enum_types",
@@ -446,6 +472,7 @@ py_library(
 py_library(
     name = "server_lib",
     srcs = ["server.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_proxy_blueprint",
@@ -470,6 +497,7 @@ py_library(
         "testdata/multi_frame_jpeg_camelyon_challenge_image.dcm",
         "testdata/wsi_annotation.dcm",
     ],
+    type_checking = True,
     deps = [
         ":flask_util",
         ":metadata_util",
@@ -485,6 +513,7 @@ py_library(
 py_library(
     name = "dicom_proxy_blueprint",
     srcs = ["dicom_proxy_blueprint.py"],
+    type_checking = True,
     deps = [
         ":annotations_util",
         ":base_dicom_request_error",
@@ -521,6 +550,7 @@ py_library(
     srcs = [
         "dicom_proxy_flags.py",
     ],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":proxy_const",
@@ -532,6 +562,7 @@ py_library(
 py_library(
     name = "user_auth_util",
     srcs = ["user_auth_util.py"],
+    type_checking = True,
     deps = [
         ":dicom_proxy_flags",
         ":flask_util",
@@ -547,6 +578,7 @@ py_library(
 py_library(
     name = "bulkdata_util",
     srcs = ["bulkdata_util.py"],
+    type_checking = True,
     deps = [
         ":dicom_proxy_flags",
         ":dicom_url_util",
@@ -558,6 +590,7 @@ py_library(
 py_library(
     name = "sparse_dicom_util",
     srcs = ["sparse_dicom_util.py"],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":dicom_proxy_flags",
@@ -576,6 +609,7 @@ py_library(
 py_binary(
     name = "server",
     srcs = ["server.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_proxy_blueprint",
@@ -595,6 +629,7 @@ py_binary(
 py_test(
     name = "server_cors_test",
     srcs = ["server_cors_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":server_lib",
@@ -604,6 +639,7 @@ py_test(
 py_test(
     name = "annotations_util_test",
     srcs = ["annotations_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":annotations_util",
@@ -625,6 +661,7 @@ py_test(
 py_test(
     name = "base_dicom_request_error_test",
     srcs = ["base_dicom_request_error_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":base_dicom_request_error",
@@ -636,6 +673,7 @@ py_test(
 py_test(
     name = "color_conversion_util_test",
     srcs = ["color_conversion_util_test.py"],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":color_conversion_util",
@@ -660,6 +698,7 @@ py_test(
 py_test(
     name = "dicom_image_coordinate_util_test",
     srcs = ["dicom_image_coordinate_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_image_coordinate_util",
@@ -673,6 +712,7 @@ py_test(
     data = [
         ":dicom_instance_frame_patch_util_test_images",
     ],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_image_coordinate_util",
@@ -688,6 +728,7 @@ py_test(
     srcs = [
         "dicom_url_util_test.py",
     ],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":cache_enabled_type",
@@ -703,6 +744,7 @@ py_test(
     name = "downsample_util_test",
     srcs = ["downsample_util_test.py"],
     data = [":downsample_util_test_images"],
+    type_checking = True,
     deps = [
         ":color_conversion_util",
         ":downsample_util",
@@ -723,6 +765,7 @@ py_test(
     name = "execution_timer_test",
     srcs = ["execution_timer_test.py"],
     data = [":downsample_util_test_images"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":execution_timer",
@@ -734,6 +777,7 @@ py_test(
 py_test(
     name = "flask_util_test",
     srcs = ["flask_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":flask_util",
@@ -744,6 +788,7 @@ py_test(
     name = "frame_caching_util_test",
     srcs = ["frame_caching_util_test.py"],
     data = [":downsample_util_test_images"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":cache_enabled_type",
@@ -769,6 +814,7 @@ py_test(
     data = [
         ":frame_retrieval_util_test_images",
     ],
+    type_checking = True,
     deps = [
         ":cache_enabled_type",
         ":dicom_url_util",
@@ -795,6 +841,7 @@ py_test(
     data = [
         ":image_util_test_images",
     ],
+    type_checking = True,
     deps = [
         ":color_conversion_util",
         ":enum_types",
@@ -814,6 +861,7 @@ py_test(
     srcs = [
         "metadata_util_test.py",
     ],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":cache_enabled_type",
@@ -837,6 +885,7 @@ py_test(
     data = [
         "testdata/parameters_exceptions_and_return_types_test/frame.jpeg",
     ],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":cache_enabled_type",
@@ -856,6 +905,7 @@ py_test(
 py_test(
     name = "pydicom_single_instance_read_cache_test",
     srcs = ["pydicom_single_instance_read_cache_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":pydicom_single_instance_read_cache",
@@ -867,6 +917,7 @@ py_test(
 py_test(
     name = "redis_cache_test",
     srcs = ["redis_cache_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":cache_enabled_type",
@@ -882,6 +933,7 @@ py_test(
 py_test(
     name = "render_frame_params_test",
     srcs = ["render_frame_params_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":cache_enabled_type",
@@ -895,6 +947,7 @@ py_test(
     name = "dicom_proxy_blueprint_test",
     srcs = ["dicom_proxy_blueprint_test.py"],
     data = [":rendered_instance_and_frame_images"],
+    type_checking = True,
     deps = [
         ":bulkdata_util",
         ":cache_enabled_type",
@@ -928,6 +981,7 @@ py_test(
 py_test(
     name = "dicom_store_util_test",
     srcs = ["dicom_store_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_proxy_flags",
@@ -946,6 +1000,7 @@ py_test(
 py_test(
     name = "user_auth_util_test",
     srcs = ["user_auth_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":proxy_const",
@@ -959,6 +1014,7 @@ py_test(
 py_test(
     name = "logging_util_test",
     srcs = ["logging_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":logging_util",
@@ -969,6 +1025,7 @@ py_test(
 py_test(
     name = "bulkdata_util_test",
     srcs = ["bulkdata_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":bulkdata_util",
@@ -982,6 +1039,7 @@ py_test(
 py_test(
     name = "sparse_dicom_util_test",
     srcs = ["sparse_dicom_util_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":cache_enabled_type",
@@ -1001,11 +1059,13 @@ py_test(
 py_library(
     name = "cache_enabled_type",
     srcs = ["cache_enabled_type.py"],
+    type_checking = True,
 )
 
 py_test(
     name = "icc_profile_metadata_cache_test",
     srcs = ["icc_profile_metadata_cache_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_url_util",
@@ -1018,6 +1078,7 @@ py_test(
 py_test(
     name = "metadata_augmentation_test",
     srcs = ["metadata_augmentation_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_url_util",

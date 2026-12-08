@@ -28,6 +28,7 @@ package(
 py_library(
     name = "gcs_mock",
     srcs = ["gcs_mock.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/test_utils/gcs_mock/gcs_mock_lib:blob_mock",
@@ -43,6 +44,7 @@ py_library(
 py_test(
     name = "gcs_mock_test",
     srcs = ["gcs_mock_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":gcs_mock",
@@ -56,6 +58,7 @@ py_library(
         "gcs_pubsub_mock.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -67,6 +70,7 @@ py_library(
 py_test(
     name = "gcs_pubsub_mock_test",
     srcs = ["gcs_pubsub_mock_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":gcs_pubsub_mock",

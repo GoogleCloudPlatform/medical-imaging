@@ -1,38 +1,38 @@
 # Do not modify requirements.txt directly. Run
 # generate_requirements.sh to build requirements.txt from this file.
 # LINT.IfChange
-absl-py==2.4.0
-certifi==2026.2.25
-cryptography==46.0.6
+absl-py==2.5.1
+certifi==2026.11.20
+cryptography==51.0.1
 dataclasses-json==0.6.7
-ez-wsi-dicomweb==6.1.6
+ez-wsi-dicomweb==6.1.8
 # Manually exclude ez-wsi-dicomweb OpenCV dependency.
 # OpenCV built from source in docker.
-google-api-python-client==2.193.0
-google-cloud-core==2.5.1
-google-cloud-logging==3.15.0
-google-cloud-pubsub==2.36.0
-google-cloud-storage==3.10.1
-googleapis-common-protos==1.73.1
-google-cloud-bigquery==3.41.0
-google-cloud-secret-manager==2.27.0
-imagecodecs==2026.3.6
-numpy==2.4.4
-openslide-python==1.4.3
-pandas==3.0.1
-Pillow==12.1.1
+google-api-python-client==2.203.0
+google-cloud-core==2.8.0
+google-cloud-logging==3.17.2
+google-cloud-pubsub==2.44.0
+google-cloud-storage==3.17.3
+googleapis-common-protos==1.76.0
+google-cloud-bigquery==3.47.1
+google-cloud-secret-manager==2.33.0
+imagecodecs==2026.11.11
+numpy==2.5.5
+openslide-python==1.4.7
+pandas==3.1.2
+Pillow==13.0.0
 psutil==7.2.2
 pydicom==3.0.2
-pyyaml==6.0.3
-redis==7.4.0
-requests==2.33.1
-tifffile==2026.3.3
+pyyaml==6.0.4
+redis==8.2.0
+requests==2.34.2
+tifffile==2026.11.26
 
 # Libs below required for localhost mode execution
-cachetools==7.0.5
-google-auth==2.49.1
-google_auth_httplib2==0.3.1
-httplib2==0.31.2
+cachetools==8.0.5
+google-auth==2.63.3
+google_auth_httplib2==0.4.4
+httplib2==0.32.1
 requests_mock==1.12.1
 requests_toolbelt==1.0.0
 # LINT.ThenChange(//depot/pathology.transformation_pipeline/requirements.txt)

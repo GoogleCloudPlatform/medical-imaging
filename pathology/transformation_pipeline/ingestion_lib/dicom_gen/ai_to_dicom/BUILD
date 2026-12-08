@@ -28,6 +28,7 @@ py_library(
         "png_to_dicom.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
         "//pathology/transformation_pipeline:ingest_flags",
@@ -58,6 +59,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":png_to_dicom",

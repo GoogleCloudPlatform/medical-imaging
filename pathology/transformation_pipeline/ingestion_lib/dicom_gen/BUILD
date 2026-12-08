@@ -28,6 +28,7 @@ py_library(
         "abstract_dicom_generation.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_private_tag_generator",
         ":dicom_store_client",
@@ -54,6 +55,7 @@ py_library(
         "dicom_general_equipment.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
         "//pathology/transformation_pipeline/ingestion_lib:ingest_const",
@@ -68,6 +70,7 @@ py_test(
         "dicom_general_equipment_test.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_general_equipment",
@@ -82,6 +85,7 @@ py_library(
         "dicom_schema_util.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":uid_generator",
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -98,6 +102,7 @@ py_library(
         "dicom_json_util.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
         "//pathology/transformation_pipeline/ingestion_lib:ingest_const",
@@ -109,6 +114,7 @@ py_library(
     name = "dicom_secondary_capture",
     srcs = ["dicom_secondary_capture.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_private_tag_generator",
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -131,6 +137,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_private_tag_generator",
         ":dicom_secondary_capture",
@@ -147,6 +154,7 @@ py_library(
     name = "dicom_slide_coordinates_microscopic_image",
     srcs = ["dicom_slide_coordinates_microscopic_image.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_json_util",
         ":uid_generator",
@@ -171,6 +179,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_slide_coordinates_microscopic_image",
         "//pathology/shared_libs/pydicom_version_util",
@@ -191,6 +200,7 @@ py_library(
         "uid_generator.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
         "//pathology/transformation_pipeline:ingest_flags",
@@ -204,6 +214,7 @@ py_test(
         "uid_generator_test.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":uid_generator",
@@ -219,6 +230,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_schema_util",
@@ -236,6 +248,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_json_util",
@@ -254,6 +267,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":abstract_dicom_generation",
@@ -277,6 +291,7 @@ py_library(
         "dicom_file_ref.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/test_utils/dicom_store_mock:dicom_store_mock_types",
         "//pathology/transformation_pipeline/ingestion_lib:ingest_const",
@@ -292,6 +307,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_file_ref",
@@ -309,6 +325,7 @@ py_library(
         "dicom_store_client.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("google-auth"),
         ":dicom_json_util",
@@ -333,6 +350,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_store_client",
@@ -356,6 +374,7 @@ py_library(
         "wsi_dicom_file_ref.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         ":dicom_file_ref",
         "//pathology/transformation_pipeline/ingestion_lib:ingest_const",
@@ -372,6 +391,7 @@ py_test(
         "//pathology/transformation_pipeline:testdata",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":wsi_dicom_file_ref",
@@ -387,6 +407,7 @@ py_library(
         "dicom_private_tag_generator.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
         "//pathology/transformation_pipeline/ingestion_lib:ingest_const",
@@ -401,6 +422,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dicom_private_tag_generator",
@@ -416,6 +438,7 @@ py_library(
         "ingestion_dicom_store_urls.py",
     ],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
         "//pathology/transformation_pipeline:ingest_flags",
@@ -430,6 +453,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":ingestion_dicom_store_urls",

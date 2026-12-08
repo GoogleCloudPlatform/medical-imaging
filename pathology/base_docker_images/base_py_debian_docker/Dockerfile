@@ -14,27 +14,46 @@
 # ==============================================================================
 # Base Debian Docker container for wsi image ingestion
 #
-# Debian 13.4-slim + Python 3.14.3
+# Debian 13.8-slim + Python 3.15.2
 #
-FROM debian:13.4-slim
+FROM debian:13.8-slim
 
-# Start Python 3.14.3 install.
-# docker install code from offical python 3.14.3 DOCKER image.
-# https://github.com/docker-library/python/blob/ce782e2435387d50d3a21a29c76d0eb4115057d3/3.14/slim-trixie/Dockerfile
+# Start Python 3.15.2 install.
+# docker install code from offical python 3.15.2 DOCKER image.
+# https://github.com/docker-library/python/blob/f4c67ece208dead594e43628d22e3c6027dd97ab/3.15/slim-trixie/Dockerfile
 
-ENV PYTHON_VERSION 3.14.3
-ENV PYTHON_SHA256 a97d5549e9ad81fe17159ed02c68774ad5d266c72f8d9a0b5a9c371fe85d902b
+# ensure local python is preferred over distribution python
+ENV PATH /usr/local/bin:$PATH
 
-# Install ca-certificates
-RUN apt-get update && \
-    apt-get install -y ca-certificates && \
-    update-ca-certificates && \
- set -eux; \
+# cannot remove LANG even though https://bugs.python.org/issue19846 is fixed
+# - embedded interpreters (uWSGI, mod_wsgi, etc) skip locale coercion and UTF-8 mode before Python 3.15, so they fall back to ASCII
+# - musl (alpine) never gets LC_CTYPE set, so anything that reads locale environment variables (babel) finds none
+# last attempted removal of LANG broke many users:
+# https://github.com/docker-library/python/pull/570
+# embedded interpreter reproducer (fails with UnicodeEncodeError without LANG on 3.14 and earlier, needs a non-slim Debian variant for gcc):
+# docker run --rm --env LANG= python:3.15 sh -c 'printf "#include <Python.h>\nint main(){Py_Initialize();PyRun_SimpleString(\"print(chr(252),flush=True)\");}" | gcc -x c - $(python3-config --embed --cflags --ldflags) && ./a.out'
+ENV LANG C.UTF-8
+
+# runtime dependencies
+RUN set -eux; \
+  apt-get update; \
+  apt-get install -y --no-install-recommends \
+    ca-certificates \
+    netbase \
+    tzdata \
+  ; \
+  apt-get dist-clean
+
+ENV PYTHON_VERSION 3.15.2
+ENV PYTHON_SHA256 8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de
+
+RUN set -eux; \
   \
   savedAptMark="$(apt-mark showmanual)"; \
   apt-get update; \
   apt-get install -y --no-install-recommends \
     dpkg-dev \
+    g++ \
     gcc \
     gnupg \
     libbluetooth-dev \
@@ -44,6 +63,7 @@ RUN apt-get update && \
     libffi-dev \
     libgdbm-dev \
     liblzma-dev \
+    libmpdec-dev \
     libncursesw5-dev \
     libreadline-dev \
     libsqlite3-dev \
@@ -57,7 +77,7 @@ RUN apt-get update && \
     zlib1g-dev \
   ; \
   \
-  wget -O python.tar.xz "https://www.python.org/ftp/python/3.14.3/Python-3.14.3.tar.xz"; \
+  wget -O python.tar.xz "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tar.xz"; \
   echo "$PYTHON_SHA256 *python.tar.xz" | sha256sum -c -; \
   mkdir -p /usr/src/python; \
   tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \
@@ -137,7 +157,7 @@ RUN set -eux; \
     [ ! -e "/usr/local/bin/$dst" ]; \
     ln -svT "$src" "/usr/local/bin/$dst"; \
   done
-# End Python 3.14.3 install
+# End Python 3.15.2 install
 
 # Add gcloud to base container
 # Add public key for gcloud
@@ -146,12 +166,10 @@ COPY ./requirements.txt /requirements.txt
 RUN apt-get update && \
     apt-get install -y apt-utils && \
     apt-get install -y curl apt-transport-https ca-certificates gnupg && \
-    echo "deb https://packages.cloud.google.com/apt cloud-sdk main" | \
+    curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | \
+      gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg && \
+    echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | \
       tee -a /etc/apt/sources.list.d/google-cloud-sdk.list && \
-    curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | \
-      tee /usr/share/keyrings/cloud.google.gpg && \
-    curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | \
-      gpg --dearmor | tee /etc/apt/trusted.gpg.d/cloud.google.gpg && \
     apt-get update -y && apt-get install -y google-cloud-cli && \
     # Mark this package from upgrades later - since we remove vulnerable
     # binaries below we do not want them reinstalled in an upgrade.
@@ -165,17 +183,18 @@ RUN apt-get update && \
 
 # Remove some of the above installed packages to reduce vulnerabilities.
 RUN apt-get purge -y curl apt-utils && apt-get -y autoremove && \
+  apt-get dist-clean && \
 # Pip reports (albeit disputed) https://nvd.nist.gov/vuln/detail/CVE-2018-20225
 # Remove these from google-cloud-sdk - Pip is installed above for general use.
-  rm -rf /usr/lib/google-cloud-sdk/platform/bundledpythonunix/lib/python3.9/ensurepip \
-  /usr/lib/google-cloud-sdk/platform/bundledpythonunix/lib/python3.9/site-packages/pip-21.1.3-py3.9.egg \
+  rm -rf /usr/lib/google-cloud-sdk/platform/bundledpythonunix/lib/python3.*/ensurepip \
+  /usr/lib/google-cloud-sdk/platform/bundledpythonunix/lib/python3.*/site-packages/pip-*.egg \
   /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/pip \
   /usr/lib/google-cloud-sdk/bin/gcloud-crc32c \
   /usr/lib/google-cloud-sdk/bin/anthoscli
 
 # Remove test key material included by 3rd-party libraries
 RUN find /usr/lib/google-cloud-sdk/platform/gsutil/third_party \
-         /usr/local/lib/python3.14/test/certdata \
+         /usr/local/lib/python3.15/test/certdata \
          /usr/src/python/Lib/test/certdata \
          -type f \( -name "*.pem" -o -name "*.key" \) -delete
 

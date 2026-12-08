@@ -22,10 +22,10 @@ WORKDIR /
 USER root
 
 # Copy SDK entrypoint binary from Apache Beam image.
-COPY --from=apache/beam_python3.13_sdk:2.70.0 /opt/apache/beam /opt/apache/beam
+COPY --from=apache/beam_python3.14_sdk:2.78.0 /opt/apache/beam /opt/apache/beam
 
 # Configure the Flex Template.
-COPY --from=gcr.io/dataflow-templates-base/python313-template-launcher-base:latest /opt/google/dataflow/python_template_launcher /opt/google/dataflow/python_template_launcher
+COPY --from=gcr.io/dataflow-templates-base/python314-template-launcher-base:flex_templates_base_image_release_20261204_RC00 /opt/google/dataflow/python_template_launcher /opt/google/dataflow/python_template_launcher
 COPY ./dataflow_main.py /transformation_pipeline/dataflow_main.py
 ENV FLEX_TEMPLATE_PYTHON_PY_FILE="/transformation_pipeline/dataflow_main.py"
 
@@ -33,7 +33,8 @@ ENV FLEX_TEMPLATE_PYTHON_PY_FILE="/transformation_pipeline/dataflow_main.py"
 COPY ./requirements.txt /requirements.txt
 RUN python -m ensurepip --upgrade && \
     python -m pip install -r /requirements.txt --require-hashes && \
-    python -m pip uninstall -y pip
+    python -m pip uninstall -y pip && \
+    rm /requirements.txt
 
 # Set the entrypoint to the Apache Beam SDK launcher.
 ENTRYPOINT ["/opt/apache/beam/boot"]

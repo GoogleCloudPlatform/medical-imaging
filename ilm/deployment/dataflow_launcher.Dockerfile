@@ -17,10 +17,10 @@
 #
 # We need to pass Beam SDK as a local file to workers due to private VPC
 # requirements, so we copy from a SDK image (see go/beam-sdk-containers).
-FROM gcr.io/cloud-dataflow/v1beta3/beam_python3.13_sdk:2.72.0 AS beam_sdk
+FROM gcr.io/cloud-dataflow/v1beta3/beam_python3.14_sdk:2.78.0 AS beam_sdk
 
 # See go/beam-sdk-containers#python-sdk-images for more info about base images.
-FROM gcr.io/dataflow-templates-base/python313-template-launcher-base:flex_templates_base_image_release_20260323_RC00
+FROM gcr.io/dataflow-templates-base/python314-template-launcher-base:flex_templates_base_image_release_20261204_RC00
 
 ARG WORKDIR=/dataflow/template
 
@@ -42,7 +42,7 @@ RUN rm -rf \
     # Remove unused go file built with go1.18 which triggers vulnerabilities.
     /opt/google/dataflow/boot \
     /opt/apache/beam/boot \
-    /usr/local/gcloud/google-cloud-sdk/platform/bundledpythonunix/lib/python3.9/site-packages/cryptography*
+    /usr/local/gcloud/google-cloud-sdk/platform/bundledpythonunix/lib/python3.*/site-packages/cryptography*
 
 # Remove packages with potential vulnerabilities
 RUN apt-get purge -y \

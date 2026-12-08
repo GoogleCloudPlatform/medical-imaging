@@ -281,7 +281,8 @@ def _ingest_wsi_dicom_generate_dicom_test_shim(
     override_study_uid_with_metadata: bool,
     slide_id: str = 'MD-04-3-A1-2',
 ) -> ingest_base.GenDicomResult:
-  filename = os.path.basename(source_dicom.filename)  # pyrefly: ignore[no-matching-overload]
+  assert isinstance(source_dicom.filename, str)
+  filename = os.path.basename(source_dicom.filename)
   filename = f'{slide_id}_{filename}'
   study_uid_source = (
       ingest_flags.UidSource.METADATA

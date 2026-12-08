@@ -27,6 +27,7 @@ package(
 py_binary(
     name = "gke_main",
     srcs = ["gke_main.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/flags:secret_flag_utils",

@@ -206,10 +206,9 @@ class FilterFileGeneratorTest(parameterized.TestCase):
         _read_test_json('pyramid_40x.json')
     )
 
-    self.assertTrue(pixel_spacing.is_defined)  # type: ignore
-    self.assertEqual(
-        pixel_spacing.min_spacing, 0.0002630310034122261  # pyrefly: ignore[missing-attribute]
-    )
+    self.assertIsNotNone(pixel_spacing)
+    self.assertTrue(pixel_spacing.is_defined)
+    self.assertEqual(pixel_spacing.min_spacing, 0.0002630310034122261)
 
   @mock.patch.object(
       filter_file_generator,
@@ -469,10 +468,12 @@ class FilterFileGeneratorTest(parameterized.TestCase):
   def test_get_flat_image_get_instance_pixel_spacing(
       self, filename, expected_spacing
   ):
+    pixel_spacing = filter_file_generator._get_instance_pixel_spacing(
+        _read_test_json(filename)
+    )
+    self.assertIsNotNone(pixel_spacing)
     self.assertEqual(
-        filter_file_generator._get_instance_pixel_spacing(  # pyrefly: ignore[missing-attribute]
-            _read_test_json(filename)
-        ).min_spacing,  # type: ignore
+        pixel_spacing.min_spacing,
         expected_spacing,
     )
 

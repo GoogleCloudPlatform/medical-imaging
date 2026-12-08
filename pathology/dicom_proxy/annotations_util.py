@@ -128,8 +128,6 @@ class _ServiceAccountCredentials(user_auth_util.AuthSession):
       base_log = {
           proxy_const.LogKeywords.USER_EMAIL: self.email,
           proxy_const.LogKeywords.EMAIL_REGEX: _EMAIL_VALIDATION_REGEX,
-          proxy_const.LogKeywords.AUTHORIZATION: self.authorization,
-          proxy_const.LogKeywords.AUTHORITY: self.authority,
       }
       response = requests.get(
           studies_query,
@@ -170,10 +168,7 @@ class _ServiceAccountCredentials(user_auth_util.AuthSession):
       cloud_logging_client.error(
           'User does not have access or cannot be authenticated.',
           {
-              proxy_const.LogKeywords.USER_EMAIL: self.email,
               proxy_const.LogKeywords.EMAIL_REGEX: _EMAIL_VALIDATION_REGEX,
-              proxy_const.LogKeywords.AUTHORIZATION: self.authorization,
-              proxy_const.LogKeywords.AUTHORITY: self.authority,
           },
           exp,
       )

@@ -116,7 +116,8 @@ class GcsStateMockTest(parameterized.TestCase):
         source_bucket_path = self.create_tempdir().full_path
         config[source_bucket_name] = source_bucket_path
       if source_blob_name is not None:
-        source_blob_path = os.path.join(source_bucket_path, source_blob_name)  # pyrefly: ignore[no-matching-overload]
+        self.assertIsNotNone(source_bucket_path)
+        source_blob_path = os.path.join(source_bucket_path, source_blob_name)
         with open(source_blob_path, 'wb') as outfile:
           outfile.write(source_blob_data)
     return config
@@ -526,8 +527,9 @@ class GcsStateMockTest(parameterized.TestCase):
           if_metageneration_not_match=8,
       )
       # created after test started
+      self.assertIsNotNone(result.time_created)
       self.assertGreaterEqual(
-          (result.time_created - test_start_time).microseconds, 0  # pyrefly: ignore[unsupported-operation]
+          (result.time_created - test_start_time).microseconds, 0
       )
       self.assertEqual(
           dataclasses.asdict(result),
@@ -665,8 +667,9 @@ class GcsStateMockTest(parameterized.TestCase):
             'updated': None,
         },
     )
+    self.assertIsNotNone(metadata.time_created)
     self.assertGreaterEqual(
-        (metadata.time_created - start_time).microseconds, 0  # pyrefly: ignore[unsupported-operation]
+        (metadata.time_created - start_time).microseconds, 0
     )
     self.assertIsNotNone(metadata.etag)
 
@@ -700,8 +703,9 @@ class GcsStateMockTest(parameterized.TestCase):
             'updated': None,
         },
     )
+    self.assertIsNotNone(metadata.time_created)
     self.assertGreaterEqual(
-        (metadata.time_created - start_time).microseconds, 0  # pyrefly: ignore[unsupported-operation]
+        (metadata.time_created - start_time).microseconds, 0
     )
     self.assertIsNotNone(metadata.etag)
 

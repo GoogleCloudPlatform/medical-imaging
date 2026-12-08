@@ -30,6 +30,7 @@ filegroup(
 py_library(
     name = "auth",
     srcs = ["auth.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/flags:secret_flag_utils",
@@ -41,6 +42,7 @@ py_library(
 py_test(
     name = "auth_test",
     srcs = ["auth_test.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         requirement("google-auth"),

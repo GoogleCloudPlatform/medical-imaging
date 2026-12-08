@@ -2037,6 +2037,73 @@ class AnnotationsUtilTest(parameterized.TestCase):
     self.assertEqual(credentials.user_authority, MOCK_USER_AUTHORITY)
     self.assertEqual(credentials.iap_user_id, expected_iap_user_id)
 
+  def test_serviceaccountcredentials_success_does_not_log_auth_secrets(self):
+    secret_token = f'{MOCK_TOKEN}_secret_bearer_value'
+    secret_authority = 'secret_user_authority_value'
+    header_params = {
+        proxy_const.HeaderKeywords.AUTH_HEADER_KEY: _bearer_token(secret_token),
+        proxy_const.HeaderKeywords.AUTHORITY_HEADER_KEY: secret_authority,
+    }
+    with _MockDicomStoreTest(
+        flask_request_headers=header_params, validate_iap=False
+    ) as mk_test:
+      with self.assertLogs(level='INFO') as log_ctx:
+        annotations_util._ServiceAccountCredentials(mk_test.dicomweb_base_url)
+
+    log_output = '\n'.join(log_ctx.output)
+    self.assertIn(
+        'Authenticated user has read access to annotation DICOM store.',
+        log_output,
+    )
+    self.assertIn(MOCK_EMAIL, log_output)
+    self.assertNotIn(secret_token, log_output)
+    self.assertNotIn(secret_authority, log_output)
+    self.assertNotIn(f'{proxy_const.LogKeywords.AUTHORIZATION}:', log_output)
+    self.assertNotIn(f'{proxy_const.LogKeywords.AUTHORITY}:', log_output)
+
+  @parameterized.named_parameters([
+      dict(
+          testcase_name='dicom_store_http_error',
+          validate_iap=False,
+          auth_token=f'{MOCK_TOKEN}_secret_http_error',
+          read_auth_bearer_tokens=['Bearer other_allowed_token'],
+      ),
+      dict(
+          testcase_name='user_email_retrieval_error',
+          validate_iap=False,
+          auth_token='unrecognized_secret_bearer_token',
+          read_auth_bearer_tokens=None,
+      ),
+  ])
+  def test_serviceaccountcredentials_failure_does_not_log_auth_secrets(
+      self,
+      validate_iap,
+      auth_token,
+      read_auth_bearer_tokens,
+  ):
+    secret_authority = 'secret_failure_authority_value'
+    header_params = {
+        proxy_const.HeaderKeywords.AUTH_HEADER_KEY: _bearer_token(auth_token),
+        proxy_const.HeaderKeywords.AUTHORITY_HEADER_KEY: secret_authority,
+    }
+    with _MockDicomStoreTest(
+        flask_request_headers=header_params,
+        validate_iap=validate_iap,
+        read_auth_bearer_tokens=read_auth_bearer_tokens,
+    ) as mk_test:
+      with self.assertLogs(level='ERROR') as log_ctx:
+        with self.assertRaises(annotations_util._UnableToAuthenticateUserError):
+          annotations_util._ServiceAccountCredentials(mk_test.dicomweb_base_url)
+
+    log_output = '\n'.join(log_ctx.output)
+    self.assertIn(
+        'User does not have access or cannot be authenticated.', log_output
+    )
+    self.assertNotIn(auth_token, log_output)
+    self.assertNotIn(secret_authority, log_output)
+    self.assertNotIn(f'{proxy_const.LogKeywords.AUTHORIZATION}:', log_output)
+    self.assertNotIn(f'{proxy_const.LogKeywords.AUTHORITY}:', log_output)
+
   @parameterized.parameters([
       ('', ''),
       ('abc@test.com', 'abc@test.com'),

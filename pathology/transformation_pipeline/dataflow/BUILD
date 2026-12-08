@@ -28,6 +28,7 @@ py_binary(
     name = "dataflow_main",
     srcs = ["dataflow_main.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -40,6 +41,7 @@ py_binary(
 py_library(
     name = "dataflow_main_lib",
     srcs = ["dataflow_main.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/logging_lib:cloud_logging_client",
@@ -54,6 +56,7 @@ py_test(
     srcs = ["dataflow_main_test.py"],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         ":dataflow_main_lib",

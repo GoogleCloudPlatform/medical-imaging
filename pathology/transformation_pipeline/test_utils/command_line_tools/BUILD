@@ -24,6 +24,7 @@ py_binary(
     name = "dicom_to_png",
     srcs = ["dicom_to_png.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         "//pathology/shared_libs/pydicom_version_util",
         requirement("opencv-python-headless"),
@@ -36,6 +37,7 @@ py_binary(
     name = "download_dcm",
     srcs = ["download_dcm.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("pydicom"),
     ],
@@ -45,6 +47,7 @@ py_binary(
     name = "print_dcm",
     srcs = ["print_dcm.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("pydicom"),
     ],
@@ -54,6 +57,7 @@ py_binary(
     name = "render_dcm",
     srcs = ["render_dcm.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("pydicom"),
     ],
@@ -63,6 +67,7 @@ py_binary(
     name = "crop_dicom_to_frame_edge",
     srcs = ["crop_dicom_to_frame_edge.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/shared_libs/pydicom_version_util",
@@ -74,6 +79,7 @@ py_binary(
     name = "convert_to_jxl",
     srcs = ["convert_to_jxl.py"],
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("pillow"),
         requirement("absl-py"),

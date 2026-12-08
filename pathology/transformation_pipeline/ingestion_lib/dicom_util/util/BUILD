@@ -14,13 +14,14 @@ load("@pathology_cloud_deps//:requirements.bzl", "requirement")
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # ==============================================================================
-load("//devtools/python/blaze:pytype.bzl", "py_binary")
+load("//third_party/bazel_rules/rules_python/python:py_binary.bzl", "py_binary")
 
 licenses(["notice"])
 
 py_binary(
     name = "print_iod",
     srcs = ["print_iod.py"],
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/transformation_pipeline/ingestion_lib/dicom_util:dicom_iod_util",

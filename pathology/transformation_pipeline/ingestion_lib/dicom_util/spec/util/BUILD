@@ -14,7 +14,8 @@ load("@pathology_cloud_deps//:requirements.bzl", "requirement")
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # ==============================================================================
-load("//devtools/python/blaze:pytype.bzl", "py_binary", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_binary.bzl", "py_binary")
+load("//third_party/bazel_rules/rules_python/python:py_test.bzl", "py_test")
 
 licenses(["notice"])
 
@@ -22,6 +23,8 @@ py_binary(
     name = "dicom_iod_generator",
     srcs = ["dicom_iod_generator.py"],
     srcs_version = "PY3",
+    strict_deps = False,
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/transformation_pipeline/ingestion_lib/dicom_util/spec/util/lib:dicom_iod_uid_xml_parser",
@@ -48,6 +51,7 @@ py_test(
     ],
     python_version = "PY3",
     srcs_version = "PY3",
+    type_checking = True,
     deps = [
         requirement("absl-py"),
         "//pathology/transformation_pipeline/ingestion_lib/dicom_util/spec/util/lib:dicom_iod_uid_xml_parser",
