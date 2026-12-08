@@ -19,7 +19,7 @@ flask_cors==5.0.0
 gunicorn==23.0.0
 flask_compress==1.17
 imagecodecs==2024.12.30
-dnspython==2.7.0
+dnspython==2.9.2
 docopt==0.6.2
 rpds-py==0.22.3
 attrs==24.2.0
